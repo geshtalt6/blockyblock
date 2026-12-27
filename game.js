@@ -177,10 +177,7 @@ function animateFx() {
       fxCtx.beginPath(); fxCtx.ellipse(p.x, p.y, p.size * 0.55, p.size * 1.35, 0, 0, Math.PI * 2);
       fxCtx.fillStyle = '#38bdf8'; fxCtx.fill();
 
-### Часть 2 из 2 для `game.js`
-Сразу после `animateFx();` вставьте вторую половину кода:
 
-```javascript
 function updateHUD() {
   document.getElementById('score').textContent = score;
   if (score > bestScore) {
