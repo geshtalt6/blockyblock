@@ -506,3 +506,85 @@ body.bg-gothic { background: radial-gradient(circle at center, #1f091d 0%, #0501
   overflow: hidden;
   touch-action: none;
 }
+
+/* --- ФОНЫ НОВЫХ БЕСПЛАТНЫХ СКИНОВ --- */
+body.bg-glitter { background: radial-gradient(circle at top, #3b1d5e, #120822); }
+body.bg-oil { background: radial-gradient(circle at top, #3e2723, #1a100e); }
+body.bg-frost { background: radial-gradient(circle at top, #0c4a6e, #082f49); }
+body.bg-candy { background: radial-gradient(circle at top, #7f1d1d, #310a0a); }
+body.bg-waffle { background: radial-gradient(circle at top, #78350f, #291204); }
+body.bg-cosmos { background: radial-gradient(circle at top, #1e1b4b, #030712); }
+
+/* 1. Блёстки и блики в уголках */
+.skin-glitter {
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.7), 0 0 8px currentColor;
+}
+.skin-glitter::before {
+  content: '✦';
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  font-size: 9px;
+  color: #ffffff;
+  text-shadow: 0 0 4px #fff;
+  pointer-events: none;
+}
+.skin-glitter::after {
+  content: '✦';
+  position: absolute;
+  bottom: 1px;
+  right: 3px;
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+/* 2. Масляные краски (фактурные мазки) */
+.skin-oil {
+  background-image:
+    linear-gradient(125deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.05) 35%, rgba(0,0,0,0.3) 100%),
+    repeating-linear-gradient(-35deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 3px, rgba(0,0,0,0.12) 3px, rgba(0,0,0,0.12) 6px);
+  box-shadow: inset 2px 2px 3px rgba(255,255,255,0.45), inset -2px -3px 4px rgba(0,0,0,0.45);
+  border-radius: 5px;
+}
+
+/* 3. Морозная сказка (лёд и иней) */
+.skin-frost {
+  background-image: linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.1) 50%, rgba(186,230,253,0.4) 100%);
+  box-shadow: inset 0 0 6px #ffffff, 0 0 6px #7dd3fc;
+  color: #ffffff;
+  text-shadow: 0 0 4px #0284c7;
+}
+
+/* 4. Карамельный леденец (красно-белые полоски) */
+.skin-candy {
+  background: repeating-linear-gradient(
+    -45deg,
+    #ef4444 0px,
+    #ef4444 5px,
+    #ffffff 5px,
+    #ffffff 10px
+  ) !important;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.8), inset 0 -2px 4px rgba(153,27,27,0.5);
+}
+
+/* 5. Хрустящая вафля (клетчатое тиснение) */
+.skin-waffle {
+  background-color: #d97706 !important;
+  background-image:
+    linear-gradient(rgba(120, 53, 15, 0.55) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(120, 53, 15, 0.55) 2px, transparent 2px),
+    radial-gradient(circle, rgba(253, 230, 138, 0.35) 20%, transparent 70%);
+  background-size: 7px 7px, 7px 7px, 100% 100%;
+  box-shadow: inset 1px 1px 2px #fde68a, inset -2px -2px 3px #78350f;
+}
+
+/* 6. Глубокий космос */
+.skin-cosmos {
+  background-image: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.8) 1px, transparent 1.5px),
+                    radial-gradient(circle at 75% 70%, rgba(255,255,255,0.6) 1px, transparent 1.5px),
+                    linear-gradient(135deg, rgba(167,139,250,0.25), rgba(15,23,42,0.8));
+  box-shadow: inset 0 0 6px rgba(139, 92, 246, 0.7), 0 0 6px rgba(99, 102, 241, 0.5);
+}
