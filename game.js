@@ -50,7 +50,12 @@ const SKINS = [
   { id: 'classic', name: 'Классика', desc: 'Яркие стандартные блоки', price: 0, bg: 'bg-classic', colors: ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899'] },
   { id: 'pastel_free', name: 'Пастельный рассвет', desc: 'Нежные пастельные тона (Бесплатно)', price: 0, bg: 'bg-pastel-free', colors: ['#f9a8d4', '#fde047', '#86efac', '#93c5fd', '#d8b4fe'] },
   { id: 'pumpkins', name: 'Тыквы 🎃', desc: 'Осенний хэллоуинский стиль', price: 0, bg: 'bg-pumpkins', colors: ['#ea580c', '#d97706', '#c2410c', '#b45309'], icons: ['🎃', '🕯️', '🦇', '🍂'] },
-
+  { id: 'glitter_shine', name: 'Блёстки и блики ✨', desc: 'Переливающиеся кристаллы со светом в уголках', price: 0, bg: 'bg-glitter', glow: true, cellClass: 'skin-glitter', colors: ['#f472b6', '#38bdf8', '#a78bfa', '#34d399', '#fbbf24'] },
+  { id: 'oil_paint', name: 'Масляные краски 🎨', desc: 'Объёмные художественные мазки на холсте', price: 0, bg: 'bg-oil', cellClass: 'skin-oil', colors: ['#d97706', '#0284c7', '#059669', '#dc2626', '#7c3aed'] },
+  { id: 'winter_frost', name: 'Морозная сказка ❄️', desc: 'Зимний ледяной скин со снежинками', price: 0, bg: 'bg-frost', glow: true, cellClass: 'skin-frost', colors: ['#38bdf8', '#7dd3fc', '#bae6fd', '#60a5fa', '#2dd4bf'], icons: ['❄️', '❅', '✨', '', ''] },
+  { id: 'candy_cane', name: 'Карамельный леденец 🍬', desc: 'Новогодняя красно-белая полосатая карамель', price: 0, bg: 'bg-candy', cellClass: 'skin-candy', colors: ['#ef4444', '#dc2626', '#f87171', '#e11d48'] },
+  { id: 'waffle_crust', name: 'Хрустящая вафля 🧇', desc: 'Тёплые золотистые вафельки с клеткой', price: 0, bg: 'bg-waffle', cellClass: 'skin-waffle', colors: ['#d97706', '#b45309', '#f59e0b', '#ca8a04'] },
+  { id: 'deep_cosmos', name: 'Глубокий космос 🌌', desc: 'Тёмные туманности с мерцающими звёздами', price: 0, bg: 'bg-cosmos', glow: true, cellClass: 'skin-cosmos', colors: ['#312e81', '#4c1d95', '#1e3a8a', '#581c87', '#0f172a'], icons: ['✨', '⭐', '🪐', '', ''] },
   { id: 'ruby', name: 'Рубиновое свечение', desc: 'Алые блоки с мягким неоновым ореолом', price: 1, bg: 'bg-ruby', glow: true, colors: ['#ef4444', '#f43f5e', '#dc2626', '#fb7185'] },
   { id: 'emerald', name: 'Изумрудное свечение', desc: 'Глубокий зелёный кристалл со свечением', price: 1, bg: 'bg-emerald', glow: true, colors: ['#10b981', '#059669', '#34d399', '#16a34a'] },
   { id: 'sapphire', name: 'Сапфировое свечение', desc: 'Сияющие синие и голубые грани', price: 1, bg: 'bg-sapphire', glow: true, colors: ['#3b82f6', '#2563eb', '#38bdf8', '#60a5fa'] },
@@ -216,7 +221,7 @@ function applyCellVisual(el, cellData, r, c) {
   el.style.backgroundImage = '';
   el.style.backgroundPosition = '';
   el.style.color = '';
-  el.classList.remove('photo-tile', 'glow-block', 'brick-block');
+  el.classList.remove('photo-tile', 'glow-block', 'brick-block', 'skin-glitter', 'skin-oil', 'skin-frost', 'skin-candy', 'skin-waffle', 'skin-cosmos');
   el.textContent = '';
 
   if (!cellData) return;
@@ -237,6 +242,7 @@ function applyCellVisual(el, cellData, r, c) {
   el.style.background = cellData.color;
   if (cellData.glow) { el.style.color = cellData.color; el.classList.add('glow-block'); }
   if (cellData.brick) el.classList.add('brick-block');
+  if (cellData.cellClass) el.classList.add(cellData.cellClass);
   if (cellData.icon) el.textContent = cellData.icon;
 }
 
@@ -269,11 +275,11 @@ function generatePiece() {
     for (let c = 0; c < shape[r].length; c++) {
       if (shape[r][c]) {
         if (skin.id === 'watermelons') {
-          const wm = skin.wmVariants[Math.floor(Math.random() * skin.wmVariants.length)];
-          cellDetails.push({ color: '#16a34a', wmVariant: wm });
-        } else {
-          cellDetails.push({ color: baseColor, icon: baseIcon, glow: !!skin.glow, brick: !!skin.brick });
-        }
+        const wm = skin.wmVariants[Math.floor(Math.random() * skin.wmVariants.length)];
+        cellDetails.push({ color: '#16a34a', wmVariant: wm });
+      } else {
+        cellDetails.push({ color: baseColor, icon: baseIcon, glow: !!skin.glow, brick: !!skin.brick, cellClass: skin.cellClass || '' });
+      }
       }
     }
   }
