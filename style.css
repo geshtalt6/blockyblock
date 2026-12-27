@@ -710,3 +710,51 @@ body.bg-cosmos { background: radial-gradient(circle at top, #1e1b4b, #030712); }
   box-shadow: inset 0 0 8px rgba(244, 63, 94, 0.7), 0 0 5px rgba(225, 29, 72, 0.5);
 }
 
+/* Эффект снегопада на фоне для зимнего скина */
+body.theme-winter::before,
+body.theme-winter::after {
+  content: "";
+  position: fixed;
+  top: -100vh;
+  left: 0;
+  width: 100vw;
+  height: 200vh;
+  pointer-events: none;
+  z-index: 0; /* Над фоном страницы, но под игровым полем и кнопками */
+}
+
+/* Крупные медленные снежинки */
+body.theme-winter::before {
+  background-image:
+    radial-gradient(3px 3px at 20% 15%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(4px 4px at 75% 35%, rgba(224, 242, 254, 0.8) 50%, transparent 100%),
+    radial-gradient(3px 3px at 45% 65%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+    radial-gradient(4px 4px at 85% 85%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(3px 3px at 10% 90%, rgba(224, 242, 254, 0.8) 50%, transparent 100%);
+  background-size: 260px 260px;
+  animation: snowfallSlow 12s linear infinite;
+}
+
+/* Мелкий быстрый снег на заднем плане */
+body.theme-winter::after {
+  background-image:
+    radial-gradient(2px 2px at 15% 25%, rgba(255, 255, 255, 0.5) 50%, transparent 100%),
+    radial-gradient(2px 2px at 55% 45%, rgba(255, 255, 255, 0.45) 50%, transparent 100%),
+    radial-gradient(2px 2px at 80% 15%, rgba(255, 255, 255, 0.5) 50%, transparent 100%),
+    radial-gradient(2px 2px at 35% 80%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+  background-size: 180px 180px;
+  animation: snowfallFast 8s linear infinite;
+}
+
+@keyframes snowfallSlow {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(15px, 50vh, 0); }
+  100% { transform: translate3d(0, 100vh, 0); }
+}
+
+@keyframes snowfallFast {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-12px, 50vh, 0); }
+  100% { transform: translate3d(0, 100vh, 0); }
+}
+
