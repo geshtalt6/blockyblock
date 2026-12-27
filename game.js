@@ -575,7 +575,7 @@ function renderShop() {
         activeSkin = skin.id;
         localStorage.setItem('bb_active_skin', activeSkin);
         applyBackgroundForSkin(activeSkin);
-        spawnPieces();
+        renderTray();
         renderBoard();
         renderShop();
       } else {
@@ -585,7 +585,7 @@ function renderShop() {
           activeSkin = skin.id;
           localStorage.setItem('bb_active_skin', activeSkin);
           applyBackgroundForSkin(activeSkin);
-          spawnPieces();
+          renderTray();
           renderBoard();
           renderShop();
         });
