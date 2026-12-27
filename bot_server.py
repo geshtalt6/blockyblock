@@ -3,7 +3,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
 LB_FILE = "/data/leaderboard.json" if os.path.exists("/data") else "leaderboard.json"
-API_URL = f"https://telegram.org{BOT_TOKEN}/"
+API_URL = f"https://api.telegram.org/bot{BOT_TOKEN}/"
 
 TITLES = {
     "second_life": "Вторая жизнь", "clear_board": "Очистка поля",
@@ -99,5 +99,5 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     if BOT_TOKEN:
         threading.Thread(target=poll_updates, daemon=True).start()
-    port = int(os.getenv("PORT", 8000))
+    port = int(os.getenv("PORT", 80))
     ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
