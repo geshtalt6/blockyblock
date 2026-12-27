@@ -252,18 +252,6 @@ function applyCellVisual(el, cellData, r, c) {
   if (cellData.cellClass) el.classList.add(cellData.cellClass);
 }
 
-  if (cellData.wmVariant) {
-    el.style.background = cellData.wmVariant.bg;
-    el.textContent = cellData.wmVariant.icon;
-    return;
-  }
-
-  el.style.background = cellData.color;
-  if (cellData.glow) { el.style.color = cellData.color; el.classList.add('glow-block'); }
-  if (cellData.brick) el.classList.add('brick-block');
-  if (cellData.cellClass) el.classList.add(cellData.cellClass);
-  if (cellData.icon) el.textContent = cellData.icon;
-}
 
 function renderBoard(previewCells = new Array(), previewPiece = null) {
   const cells = boardEl.children;
