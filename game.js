@@ -137,6 +137,7 @@ resizeCanvas();
 function applyBackgroundForSkin(skinId) {
   const skin = SKINS.find(s => s.id === skinId) || SKINS[0];
   document.body.className = skin.bg || 'bg-classic';
+  document.body.classList.toggle('theme-winter', skinId === 'winter_frost');
 }
 
 function spawnExplosion(x, y, color) {
