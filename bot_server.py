@@ -87,13 +87,20 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, {"status": "ok"})
         elif self.path == "/create-invoice":
             item, stars = body.get("item", ""), int(body.get("stars", 1))
-            res = tg_req("createInvoiceLink", {
-                "title": TITLES.get(item, "Игровой предмет"),
-                "description": "Покупка в BlockyBlock","payload": item,
-                "currency": "XTR",
-                "prices": [{"label": "Stars", "amount": stars}]
-            })
-            self._send(200, {"invoice_link": res.get("result", "")})
+            try:
+                res = tg_req("createInvoiceLink", {
+                    "title": TITLES.get(item, "Игровой предмет"),
+                    "description": "Покупка в BlockyBlock",
+                    "payload": item,
+                    "provider_token": "",
+                    "currency": "XTR",
+                    "prices": [{"label": "Stars", "amount": stars}]
+                })
+                self._send(200, {"invoice_link": res.get("result", "")})
+            except Exception as err:
+                err_text = err.read().decode("utf-8") if hasattr(err, "read") else str(err)
+                print("TG_ERROR:", err_text, flush=True)
+                self._send(400, {"error": err_text})
         else: self._send(404, {"error": "not found"})
 
 if __name__ == "__main__":
