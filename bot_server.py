@@ -86,7 +86,8 @@ class Handler(BaseHTTPRequestHandler):
             save_lb(lb[:100])
             self._send(200, {"status": "ok"})
         elif self.path == "/create-invoice":
-            item, stars = body.get("item", ""), int(body.get("stars", 1))
+            item = str(body.get("item") or body.get("itemId") or body.get("id") or "blocky_item")
+            stars = int(body.get("stars") or body.get("price") or 1)
             try:
                 res = tg_req("createInvoiceLink", {
                     "title": TITLES.get(item, "Игровой предмет"),
