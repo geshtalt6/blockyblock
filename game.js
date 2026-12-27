@@ -86,6 +86,7 @@ const SKINS = [
   { id: 'zombies', name: 'Зомби Апокалипсис 🧟', desc: 'Токсичные зелёные блоки заражения', price: 7, bg: 'bg-zombies', cellClass: 'skin-zombies', colors: ['#15803d', '#4d7c0f', '#047857', '#3f6212'] },
 
   { id: 'gothic', name: 'Тёмная Готика 🦇', desc: 'Багровый бархат, серебро, розы и летучие мыши', price: 10, bg: 'bg-gothic', glow: true, cellClass: 'skin-gothic', colors: ['#4c0519', '#1e1b4b', '#31102f', '#581c87'] }
+  ]
 
 // --- ЭФФЕКТЫ РАСПАДА БЛОКОВ (5–9 ЗВЁЗД) ---
 const EXPLOSION_STYLES = [
