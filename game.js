@@ -49,27 +49,25 @@ function playSound(type) {
 const SKINS = [
   { id: 'classic', name: 'Классика', desc: 'Яркие стандартные блоки', price: 0, bg: 'bg-classic', colors: ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899'] },
   { id: 'pastel_free', name: 'Пастельный рассвет', desc: 'Нежные пастельные тона (Бесплатно)', price: 0, bg: 'bg-pastel-free', colors: ['#f9a8d4', '#fde047', '#86efac', '#93c5fd', '#d8b4fe'] },
-  { id: 'pumpkins', name: 'Тыквы 🎃', desc: 'Осенний хэллоуинский стиль', price: 0, bg: 'bg-pumpkins', colors: ['#ea580c', '#d97706', '#c2410c', '#b45309'], icons: ['🎃', '🕯️', '🦇', '🍂'] },
-  { id: 'glitter_shine', name: 'Блёстки и блики ✨', desc: 'Переливающиеся кристаллы со светом в уголках', price: 0, bg: 'bg-glitter', glow: true, cellClass: 'skin-glitter', colors: ['#f472b6', '#38bdf8', '#a78bfa', '#34d399', '#fbbf24'] },
+ { id: 'pumpkins', name: 'Тыквы 🎃', desc: 'Осенний хэллоуинский стиль', price: 0, bg: 'bg-pumpkins', cellClass: 'skin-pumpkins', colors: ['#ea580c', '#d97706', '#c2410c', '#b45309'] },
+  { id: 'glitter_shine', name: 'Блёстки и сияние ✨', desc: 'Переливающиеся кристаллы со светом в уголках', price: 0, bg: 'bg-glitter', glow: true, cellClass: 'skin-glitter', colors: ['#f472b6', '#38bdf8', '#a78bfa', '#34d399', '#fbbf24'] },
   { id: 'oil_paint', name: 'Масляные краски 🎨', desc: 'Объёмные художественные мазки на холсте', price: 0, bg: 'bg-oil', cellClass: 'skin-oil', colors: ['#d97706', '#0284c7', '#059669', '#dc2626', '#7c3aed'] },
-  { id: 'winter_frost', name: 'Морозная сказка ❄️', desc: 'Зимний ледяной скин со снежинками', price: 0, bg: 'bg-frost', glow: true, cellClass: 'skin-frost', colors: ['#38bdf8', '#7dd3fc', '#bae6fd', '#60a5fa', '#2dd4bf'], icons: ['❄️', '❅', '✨', '', ''] },
-  { id: 'candy_cane', name: 'Карамельный леденец 🍬', desc: 'Новогодняя красно-белая полосатая карамель', price: 0, bg: 'bg-candy', cellClass: 'skin-candy', colors: ['#ef4444', '#dc2626', '#f87171', '#e11d48'] },
-  { id: 'waffle_crust', name: 'Хрустящая вафля 🧇', desc: 'Тёплые золотистые вафельки с клеткой', price: 0, bg: 'bg-waffle', cellClass: 'skin-waffle', colors: ['#d97706', '#b45309', '#f59e0b', '#ca8a04'] },
-  { id: 'deep_cosmos', name: 'Глубокий космос 🌌', desc: 'Тёмные туманности с мерцающими звёздами', price: 0, bg: 'bg-cosmos', glow: true, cellClass: 'skin-cosmos', colors: ['#312e81', '#4c1d95', '#1e3a8a', '#581c87', '#0f172a'], icons: ['✨', '⭐', '🪐', '', ''] },
-  { id: 'ruby', name: 'Рубиновое свечение', desc: 'Алые блоки с мягким неоновым ореолом', price: 1, bg: 'bg-ruby', glow: true, colors: ['#ef4444', '#f43f5e', '#dc2626', '#fb7185'] },
-  { id: 'emerald', name: 'Изумрудное свечение', desc: 'Глубокий зелёный кристалл со свечением', price: 1, bg: 'bg-emerald', glow: true, colors: ['#10b981', '#059669', '#34d399', '#16a34a'] },
+  { id: 'winter_frost', name: 'Морозная сказка ❄️', desc: 'Зимний ледяной скин с морозными узорами', price: 0, bg: 'bg-frost', glow: true, cellClass: 'skin-frost', colors: ['#38bdf8', '#7dd3fc', '#bae6fd', '#0ea5e9', '#0284c7'] },
+  { id: 'candy_cane', name: 'Карамельный леденец 🍭', desc: 'Новогодняя красно-белая полосатая карамель', price: 0, bg: 'bg-candy', glow: true, cellClass: 'skin-candy', colors: ['#ef4444', '#dc2626', '#f87171', '#e11d48'] },
+  { id: 'waffle_crust', name: 'Хрустящая вафля 🧇', desc: 'Тёплые золотистые вафельки с клеткой', price: 0, bg: 'bg-waffle', cellClass: 'skin-waffle', colors: ['#d98a3c', '#c87629', '#e2984a', '#b8661d'] },
+  { id: 'deep_cosmos', name: 'Глубокий космос 🌌', desc: 'Яркие туманности с созвездиями и планетами', price: 0, bg: 'bg-cosmos', glow: true, cellClass: 'skin-cosmos', colors: ['#4f46e5', '#7c3aed', '#2563eb', '#9333ea'] },
+  { id: 'ruby', name: 'Рубиновое свечение', desc: 'Алые блоки с мягким неоновым ореолом', price: 1, bg: 'bg-ruby', glow: true, cellClass: 'skin-ruby', colors: ['#f43f5e', '#e11d48', '#be123c', '#fb7185', '#9f1239'] },
   { id: 'sapphire', name: 'Сапфировое свечение', desc: 'Сияющие синие и голубые грани', price: 1, bg: 'bg-sapphire', glow: true, colors: ['#3b82f6', '#2563eb', '#38bdf8', '#60a5fa'] },
   { id: 'amber', name: 'Янтарное свечение', desc: 'Тёплое золотое и медовое сияние', price: 1, bg: 'bg-amber', glow: true, colors: ['#f59e0b', '#d97706', '#fbbf24', '#eab308'] },
   { id: 'amethyst', name: 'Аметистовое свечение', desc: 'Фиолетовые кристаллы со свечением', price: 1, bg: 'bg-amethyst', glow: true, colors: ['#a855f7', '#9333ea', '#c084fc', '#8b5cf6'] },
   {
+   {
     id: 'watermelons', name: 'Арбузики 🍉', desc: 'Внешний и внутренний вид на каждом квадрате', price: 1, bg: 'bg-watermelons',
     colors: ['#16a34a'],
     wmVariants: [
-      { bg: 'repeating-linear-gradient(90deg, #15803d 0px, #15803d 4px, #86efac 4px, #86efac 8px)', icon: '' },
-      { bg: '#f43f5e', icon: '🍉' },
-      { bg: 'radial-gradient(circle, #1e293b 12%, #ef4444 15%)', icon: '🌱' },
-      { bg: '#facc15', icon: '🍈' },
-      { bg: 'linear-gradient(135deg, #16a34a 35%, #f43f5e 38%)', icon: '' }
+      { bg: '#16a34a', cellClass: 'skin-wm-rind' },
+      { bg: '#ff4757', cellClass: 'skin-wm-flesh' },
+      { bg: '#f43f5e', cellClass: 'skin-wm-slice' }
     ]
   },
 
@@ -77,19 +75,18 @@ const SKINS = [
   { id: 'neon_cyber', name: 'Киберпанк Неон ⚡', desc: 'Ультра-яркий розовый и бирюзовый неон', price: 3, bg: 'bg-neon-cyber', glow: true, colors: ['#ec4899', '#06b6d4', '#d946ef', '#38bdf8'] },
   { id: 'neon_toxic', name: 'Токсичный Неон ☢️', desc: 'Кислотно-лаймовое и электрик свечение', price: 3, bg: 'bg-neon-toxic', glow: true, colors: ['#84cc16', '#22c55e', '#eab308', '#14b8a6'] },
 
-  { id: 'steampunk_gear', name: 'Стимпанк: Шестерёнки ⚙️', desc: 'Латунные блоки с шестерёнками и свечением', price: 4, bg: 'bg-steampunk-gear', glow: true, colors: ['#b45309', '#d97706', '#92400e', '#ca8a04'], icons: ['⚙️', '🔩', '🕰️', '🧭'] },
-  { id: 'steampunk_copper', name: 'Стимпанк: Паровой котёл 🔥', desc: 'Медные трубы, пар и золотые искры', price: 4, bg: 'bg-steampunk-copper', glow: true, colors: ['#9a3412', '#b45309', '#78350f', '#c2410c'], icons: ['⚙️', '🔥', '⛓️', '💡'] },
+ { id: 'steampunk_gear', name: 'Стимпанк: Шестерёнки ⚙️', desc: 'Латунные блоки с шестерёнками и свечением', price: 4, bg: 'bg-steampunk-gear', glow: true, cellClass: 'skin-steampunk-gear', colors: ['#b45309', '#d97706', '#92400e', '#ca8a04'] },
+  { id: 'steampunk_copper', name: 'Стимпанк: Паровой котёл 🔥', desc: 'Медные трубы, пар и золотые искры', price: 4, bg: 'bg-steampunk-copper', glow: true, cellClass: 'skin-steampunk-copper', colors: ['#9a3412', '#b45309', '#78350f', '#c2410c'] },
 
   { id: 'pastel_mint', name: 'Пастель: Мята и Лимон', desc: 'Освежающие мятно-лимонные оттенки', price: 5, bg: 'bg-pastel-mint', colors: ['#a7f3d0', '#fef08a', '#bae6fd', '#fde68a'] },
   { id: 'pastel_lavender', name: 'Пастель: Лавандовый сон', desc: 'Мягкая сирень, пудра и небесный голубой', price: 5, bg: 'bg-pastel-lavender', colors: ['#ddd6fe', '#fbcfe8', '#c7d2fe', '#f5d0fe'] },
   { id: 'pastel_peach', name: 'Пастель: Персиковый мусс', desc: 'Тёплый персик, крем и розовый кварц', price: 5, bg: 'bg-pastel-peach', colors: ['#fed7aa', '#fecdd3', '#fde68a', '#fbcfe8'] },
   { id: 'photo_puzzle', name: 'Своё фото из галереи 📸', desc: 'Картинка складывается из кубиков и сохраняется у вас', price: 5, bg: 'bg-photo-puzzle', colors: ['#3b82f6'] },
 
-  { id: 'skeletons', name: 'Скелеты и Кости 💀', desc: 'Мрачный костяной стиль с черепами', price: 7, bg: 'bg-skeletons', colors: ['#334155', '#475569', '#1e293b', '#52525b'], icons: ['💀', '☠️', '🦴', '🪦'] },
-  { id: 'zombies', name: 'Зомби Апокалипсис 🧟', desc: 'Токсичные зелёные блоки заражения', price: 7, bg: 'bg-zombies', colors: ['#15803d', '#4d7c0f', '#047857', '#3f6212'], icons: ['🧟', '🧠', '☣️', '🧪'] },
+{ id: 'skeletons', name: 'Скелеты и Кости 💀', desc: 'Мрачный костяной стиль с черепами', price: 7, bg: 'bg-skeletons', cellClass: 'skin-skeletons', colors: ['#334155', '#475569', '#1e293b', '#52525b'] },
+  { id: 'zombies', name: 'Зомби Апокалипсис 🧟', desc: 'Токсичные зелёные блоки заражения', price: 7, bg: 'bg-zombies', cellClass: 'skin-zombies', colors: ['#15803d', '#4d7c0f', '#047857', '#3f6212'] },
 
-  { id: 'gothic', name: 'Тёмная Готика 🦇', desc: 'Багровый бархат, серебро, розы и летучие мыши', price: 10, bg: 'bg-gothic', glow: true, colors: ['#4c0519', '#1e1b4b', '#31102f', '#581c87'], icons: ['🦇', '🥀', '🗡️', '🕯️'] }
-];
+  { id: 'gothic', name: 'Тёмная Готика 🦇', desc: 'Багровый бархат, серебро, розы и летучие мыши', price: 10, bg: 'bg-gothic', glow: true, cellClass: 'skin-gothic', colors: ['#4c0519', '#1e1b4b', '#31102f', '#581c87'] }
 
 // --- ЭФФЕКТЫ РАСПАДА БЛОКОВ (5–9 ЗВЁЗД) ---
 const EXPLOSION_STYLES = [
@@ -216,12 +213,22 @@ function buildBoardDOM() {
   renderBoard();
 }
 
+const ALL_SKIN_CLASSES = [
+  'photo-tile', 'glow-block', 'brick-block',
+  'skin-pumpkins', 'skin-glitter', 'skin-oil', 'skin-frost',
+  'skin-candy', 'skin-waffle', 'skin-cosmos', 'skin-ruby',
+  'skin-wm-rind', 'skin-wm-flesh', 'skin-wm-slice',
+  'skin-steampunk-gear', 'skin-steampunk-copper',
+  'skin-skeletons', 'skin-zombies', 'skin-gothic'
+];
+
 function applyCellVisual(el, cellData, r, c) {
   el.style.background = '';
+  el.style.backgroundColor = '';
   el.style.backgroundImage = '';
   el.style.backgroundPosition = '';
   el.style.color = '';
-  el.classList.remove('photo-tile', 'glow-block', 'brick-block', 'skin-glitter', 'skin-oil', 'skin-frost', 'skin-candy', 'skin-waffle', 'skin-cosmos');
+  el.classList.remove(...ALL_SKIN_CLASSES);
   el.textContent = '';
 
   if (!cellData) return;
@@ -232,6 +239,18 @@ function applyCellVisual(el, cellData, r, c) {
     el.style.backgroundPosition = `${(c / (SIZE - 1)) * 100}% ${(r / (SIZE - 1)) * 100}%`;
     return;
   }
+
+  if (cellData.wmVariant) {
+    el.style.backgroundColor = cellData.wmVariant.bg;
+    if (cellData.wmVariant.cellClass) el.classList.add(cellData.wmVariant.cellClass);
+    return;
+  }
+
+  el.style.backgroundColor = cellData.color;
+  if (cellData.glow) { el.style.color = cellData.color; el.classList.add('glow-block'); }
+  if (cellData.brick) el.classList.add('brick-block');
+  if (cellData.cellClass) el.classList.add(cellData.cellClass);
+}
 
   if (cellData.wmVariant) {
     el.style.background = cellData.wmVariant.bg;
