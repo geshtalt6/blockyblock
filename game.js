@@ -176,7 +176,14 @@ function animateFx() {
     } else if (p.style === 'water') {
       fxCtx.beginPath(); fxCtx.ellipse(p.x, p.y, p.size * 0.55, p.size * 1.35, 0, 0, Math.PI * 2);
       fxCtx.fillStyle = '#38bdf8'; fxCtx.fill();
-
+} else {
+      fxCtx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+    }
+    fxCtx.restore();
+  }
+  requestAnimationFrame(animateFx);
+}
+animateFx();
 
 function updateHUD() {
   document.getElementById('score').textContent = score;
