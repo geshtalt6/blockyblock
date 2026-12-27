@@ -175,7 +175,7 @@ function animateFx() {
       fxCtx.fillStyle = 'rgba(203, 213, 225, 0.55)'; fxCtx.fill();
     } else if (p.style === 'water') {
       fxCtx.beginPath(); fxCtx.ellipse(p.x, p.y, p.size * 0.55, p.size * 1.35, 0, 0, Math.PI * 2);
-      fxCtx.fillStyle = '#38bdf8'; fxCtx.fill();---
+      fxCtx.fillStyle = '#38bdf8'; fxCtx.fill();
 
 ### Часть 2 из 2 для `game.js`
 Сразу после `animateFx();` вставьте вторую половину кода:
