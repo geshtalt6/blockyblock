@@ -61,7 +61,6 @@ const SKINS = [
   { id: 'amber', name: 'Янтарное свечение', desc: 'Тёплое золотое и медовое сияние', price: 1, bg: 'bg-amber', glow: true, colors: ['#f59e0b', '#d97706', '#fbbf24', '#eab308'] },
   { id: 'amethyst', name: 'Аметистовое свечение', desc: 'Фиолетовые кристаллы со свечением', price: 1, bg: 'bg-amethyst', glow: true, colors: ['#a855f7', '#9333ea', '#c084fc', '#8b5cf6'] },
   {
-   
     id: 'watermelons', name: 'Арбузики 🍉', desc: 'Внешний и внутренний вид на каждом квадрате', price: 1, bg: 'bg-watermelons',
     colors: ['#16a34a'],
     wmVariants: [
