@@ -102,7 +102,11 @@
       <button class="btn btn-restart" onclick="restartGame()">Начать заново</button>
     </div>
   </div>
-
+<script>
+    window.onerror = function(msg, url, line) {
+      alert('Ошибка в коде: ' + msg + ' (строка ' + line + ')');
+    };
+  </script>
   <script src="game.js"></script>
 </body>
 </html>
