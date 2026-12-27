@@ -515,76 +515,192 @@ body.bg-candy { background: radial-gradient(circle at top, #7f1d1d, #310a0a); }
 body.bg-waffle { background: radial-gradient(circle at top, #78350f, #291204); }
 body.bg-cosmos { background: radial-gradient(circle at top, #1e1b4b, #030712); }
 
-/* 1. Блёстки и блики в уголках */
+/* 1. Блёстки и сияние */
 .skin-glitter {
-  position: relative;
-  overflow: hidden;
-  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.7), 0 0 8px currentColor;
-}
-.skin-glitter::before {
-  content: '✦';
-  position: absolute;
-  top: 1px;
-  left: 3px;
-  font-size: 9px;
-  color: #ffffff;
-  text-shadow: 0 0 4px #fff;
-  pointer-events: none;
-}
-.skin-glitter::after {
-  content: '✦';
-  position: absolute;
-  bottom: 1px;
-  right: 3px;
-  font-size: 8px;
-  color: rgba(255, 255, 255, 0.85);
-  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 25% 25%, #ffffff 0%, rgba(255,255,255,0.6) 6%, transparent 18%),
+    radial-gradient(circle at 75% 75%, #ffffff 0%, rgba(255,255,255,0.6) 6%, transparent 18%),
+    linear-gradient(45deg, transparent 47%, rgba(255,255,255,0.5) 50%, transparent 53%),
+    linear-gradient(-45deg, transparent 47%, rgba(255,255,255,0.5) 50%, transparent 53%),
+    linear-gradient(135deg, rgba(255,255,255,0.45) 0%, transparent 55%, rgba(0,0,0,0.2) 100%) !important;
+  box-shadow: inset 0 0 8px rgba(255,255,255,0.85), 0 0 6px currentColor;
 }
 
-/* 2. Масляные краски (фактурные мазки) */
+/* 2. Масляные краски (рельефный мазок кистью по холсту) */
 .skin-oil {
   background-image:
-    linear-gradient(125deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.05) 35%, rgba(0,0,0,0.3) 100%),
-    repeating-linear-gradient(-35deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 3px, rgba(0,0,0,0.12) 3px, rgba(0,0,0,0.12) 6px);
-  box-shadow: inset 2px 2px 3px rgba(255,255,255,0.45), inset -2px -3px 4px rgba(0,0,0,0.45);
-  border-radius: 5px;
+    linear-gradient(-42deg, transparent 22%, rgba(255,255,255,0.42) 34%, rgba(255,255,255,0.12) 48%, rgba(0,0,0,0.32) 56%, transparent 68%),
+    repeating-linear-gradient(-42deg, rgba(255,255,255,0.18) 0 2px, transparent 2px 5px, rgba(0,0,0,0.16) 5px 7px, transparent 7px 11px),
+    radial-gradient(rgba(0,0,0,0.08) 1px, transparent 0) !important;
+  background-size: 100% 100%, 100% 100%, 4px 4px !important;
+  box-shadow: inset 2px 2px 3px rgba(255,255,255,0.55), inset -2px -3px 4px rgba(0,0,0,0.45);
+  border-radius: 4px;
 }
 
-/* 3. Морозная сказка (лёд и иней) */
+/* 3. Морозная сказка (снежинка-звезда на всю плитку) */
 .skin-frost {
-  background-image: linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.1) 50%, rgba(186,230,253,0.4) 100%);
-  box-shadow: inset 0 0 6px #ffffff, 0 0 6px #7dd3fc;
-  color: #ffffff;
-  text-shadow: 0 0 4px #0284c7;
-}
-
-/* 4. Карамельный леденец (красно-белые полоски) */
-.skin-candy {
-  background: repeating-linear-gradient(
-    -45deg,
-    #ef4444 0px,
-    #ef4444 5px,
-    #ffffff 5px,
-    #ffffff 10px
-  ) !important;
-  box-shadow: inset 0 2px 4px rgba(255,255,255,0.8), inset 0 -2px 4px rgba(153,27,27,0.5);
-}
-
-/* 5. Хрустящая вафля (клетчатое тиснение) */
-.skin-waffle {
-  background-color: #d97706 !important;
   background-image:
-    linear-gradient(rgba(120, 53, 15, 0.55) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(120, 53, 15, 0.55) 2px, transparent 2px),
-    radial-gradient(circle, rgba(253, 230, 138, 0.35) 20%, transparent 70%);
-  background-size: 7px 7px, 7px 7px, 100% 100%;
-  box-shadow: inset 1px 1px 2px #fde68a, inset -2px -2px 3px #78350f;
+    linear-gradient(0deg, transparent 47%, rgba(255,255,255,0.85) 49%, rgba(255,255,255,0.85) 51%, transparent 53%),
+    linear-gradient(90deg, transparent 47%, rgba(255,255,255,0.85) 49%, rgba(255,255,255,0.85) 51%, transparent 53%),
+    linear-gradient(45deg, transparent 48%, rgba(255,255,255,0.75) 50%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(255,255,255,0.75) 50%, transparent 52%),
+    linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(2,132,199,0.35) 100%) !important;
+  box-shadow: inset 0 0 7px #ffffff, 0 0 6px #7dd3fc;
 }
 
-/* 6. Глубокий космос */
-.skin-cosmos {
-  background-image: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.8) 1px, transparent 1.5px),
-                    radial-gradient(circle at 75% 70%, rgba(255,255,255,0.6) 1px, transparent 1.5px),
-                    linear-gradient(135deg, rgba(167,139,250,0.25), rgba(15,23,42,0.8));
-  box-shadow: inset 0 0 6px rgba(139, 92, 246, 0.7), 0 0 6px rgba(99, 102, 241, 0.5);
+/* 4. Карамельный леденец */
+.skin-candy {
+  background-image:
+    linear-gradient(135deg, rgba(255,255,255,0.5) 0%, transparent 45%, rgba(136,19,55,0.3) 100%),
+    repeating-linear-gradient(-45deg, #ef4444 0 7px, #ffffff 7px 14px) !important;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.9), inset 0 -2px 4px rgba(153,27,27,0.55);
 }
+
+/* 5. Хрустящая вафля */
+.skin-waffle {
+  background-color: #d98a3c !important;
+  background-image:
+    linear-gradient(to bottom, #8c440e 0%, #f5b971 18%, transparent 24%, transparent 76%, #6e3206 92%, #8c440e 100%),
+    linear-gradient(to right, #8c440e 0%, #f5b971 18%, transparent 24%, transparent 76%, #6e3206 92%, #8c440e 100%),
+    radial-gradient(circle at center, #e69d50 25%, #b5651d 100%) !important;
+  background-size: 33.33% 33.33%, 33.33% 33.33%, 100% 100% !important;
+  border: 1px solid #7c3a0a;
+  box-shadow: inset 0 2px 2px rgba(255,230,185,0.6), inset 0 -2px 3px rgba(84,35,4,0.65);
+}
+
+/* 6. Глубокий космос (яркая туманность, планета с кольцом и яркие звёзды) */
+.skin-cosmos {
+  background-color: #311b92 !important;
+  background-image:
+    radial-gradient(circle at 22% 24%, #ffffff 0%, #7dd3fc 2.5px, transparent 4px),
+    radial-gradient(circle at 78% 22%, #fef08a 0%, #f59e0b 2px, transparent 3.5px),
+    radial-gradient(circle at 24% 78%, #f472b6 0%, transparent 3.5px),
+    radial-gradient(circle at 76% 76%, #ffffff 0%, #67e8f9 2.5px, transparent 4px),
+    radial-gradient(circle at 50% 50%, #38bdf8 0%, #6366f1 18%, transparent 22%),
+    linear-gradient(-25deg, transparent 47%, rgba(103,232,249,0.75) 49%, rgba(103,232,249,0.75) 51%, transparent 53%),
+    linear-gradient(135deg, #2e1065 0%, #5b21b6 50%, #0284c7 100%) !important;
+  border: 1.5px solid #67e8f9;
+  box-shadow: inset 0 0 8px rgba(103,232,249,0.75), 0 0 5px rgba(124,58,237,0.6);
+}
+
+/* 7. Тыквы (объёмные оранжевые дольки и зелёный хвостик сверху) */
+.skin-pumpkins {
+  background-color: #ea580c !important;
+  background-image:
+    linear-gradient(180deg, #3f6212 0%, #3f6212 12%, transparent 13%),
+    radial-gradient(ellipse at 50% 56%, #fb923c 0%, #ea580c 42%, #9a3412 46%, #f97316 50%, #c2410c 85%, #7c2d12 100%) !important;
+  box-shadow: inset 0 2px 3px rgba(255, 237, 213, 0.5), inset 0 -2px 4px rgba(124, 45, 18, 0.6);
+}
+
+/* 8. Рубин (огранка драгоценного камня на всю плитку) */
+.skin-ruby {
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, transparent 35%),
+    linear-gradient(315deg, rgba(76, 5, 25, 0.6) 0%, transparent 40%),
+    linear-gradient(45deg, transparent 48%, rgba(255, 255, 255, 0.45) 50%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(255, 255, 255, 0.45) 50%, transparent 52%),
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.25) 0%, transparent 55%) !important;
+  border: 1.5px solid #fda4af;
+  box-shadow: inset 0 0 8px rgba(255, 228, 230, 0.8), 0 0 6px currentColor;
+}
+
+/* 9. Арбузики (3 варианта рисунка на всю плитку) */
+.skin-wm-rind {
+  background-color: #16a34a !important;
+  background-image:
+    repeating-linear-gradient(90deg, #16a34a 0 6px, #052e16 6px 11px, #22c55e 11px 15px) !important;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.35), inset 0 -2px 4px rgba(5, 46, 22, 0.6);
+}
+
+.skin-wm-flesh {
+  background-color: #ff4757 !important;
+  background-image:
+    radial-gradient(ellipse 2px 3.5px at 24% 26%, #1e293b 90%, transparent 100%),
+    radial-gradient(ellipse 2px 3.5px at 74% 24%, #1e293b 90%, transparent 100%),
+    radial-gradient(ellipse 2px 3.5px at 50% 50%, #1e293b 90%, transparent 100%),
+    radial-gradient(ellipse 2px 3.5px at 26% 74%, #1e293b 90%, transparent 100%),
+    radial-gradient(ellipse 2px 3.5px at 76% 74%, #1e293b 90%, transparent 100%),
+    radial-gradient(circle at 30% 30%, #ff6b81 0%, #e11d48 100%) !important;
+}
+
+.skin-wm-slice {
+  background-color: #ff4757 !important;
+  background-image:
+    radial-gradient(ellipse 2px 3.5px at 28% 25%, #1e293b 90%, transparent 100%),
+    radial-gradient(ellipse 2px 3.5px at 72% 25%, #1e293b 90%, transparent 100%),
+    radial-gradient(ellipse 2px 3.5px at 50% 48%, #1e293b 90%, transparent 100%),
+    linear-gradient(180deg, #ff4757 0%, #e11d48 72%, #f8fafc 73%, #f8fafc 82%, #16a34a 83%, #15803d 100%) !important;
+}
+
+/* 10. Стимпанк: Шестерёнки */
+.skin-steampunk-gear {
+  background-color: #b45309 !important;
+  background-image:
+    radial-gradient(circle at 16% 16%, #fef08a 1.5px, #78350f 3px, transparent 3.5px),
+    radial-gradient(circle at 84% 16%, #fef08a 1.5px, #78350f 3px, transparent 3.5px),
+    radial-gradient(circle at 16% 84%, #fef08a 1.5px, #78350f 3px, transparent 3.5px),
+    radial-gradient(circle at 84% 84%, #fef08a 1.5px, #78350f 3px, transparent 3.5px),
+    radial-gradient(circle at center, #451a03 18%, #fbbf24 21%, #b45309 34%, transparent 36%),
+    repeating-conic-gradient(from 0deg at 50% 50%, #f59e0b 0deg 15deg, transparent 15deg 30deg),
+    linear-gradient(135deg, #d97706 0%, #78350f 100%) !important;
+  border: 1.5px solid #fbbf24;
+  box-shadow: inset 0 0 6px rgba(254, 240, 138, 0.65);
+}
+
+/* 11. Стимпанк: Паровой котёл */
+.skin-steampunk-copper {
+  background-color: #9a3412 !important;
+  background-image:
+    radial-gradient(circle at 15% 15%, #fed7aa 1.5px, #431407 3px, transparent 3.5px),
+    radial-gradient(circle at 85% 15%, #fed7aa 1.5px, #431407 3px, transparent 3.5px),
+    radial-gradient(circle at 15% 85%, #fed7aa 1.5px, #431407 3px, transparent 3.5px),
+    radial-gradient(circle at 85% 85%, #fed7aa 1.5px, #431407 3px, transparent 3.5px),
+    radial-gradient(circle at center, #fef08a 0%, #f97316 32%, transparent 58%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0 2px, transparent 2px 12px),
+    linear-gradient(135deg, #c2410c 0%, #7c2d12 100%) !important;
+  border: 1.5px solid #fb923c;
+  box-shadow: inset 0 0 8px rgba(251, 146, 60, 0.75);
+}
+
+/* 12. Скелеты и Кости */
+.skin-skeletons {
+  background-color: #334155 !important;
+  background-image:
+    radial-gradient(circle at 26% 26%, #f8fafc 4.5px, transparent 5px),
+    radial-gradient(circle at 74% 26%, #f8fafc 4.5px, transparent 5px),
+    radial-gradient(circle at 26% 74%, #f8fafc 4.5px, transparent 5px),
+    radial-gradient(circle at 74% 74%, #f8fafc 4.5px, transparent 5px),
+    linear-gradient(45deg, transparent 43%, #e2e8f0 45%, #cbd5e1 55%, transparent 57%),
+    linear-gradient(-45deg, transparent 43%, #e2e8f0 45%, #cbd5e1 55%, transparent 57%),
+    radial-gradient(circle at center, #475569 0%, #0f172a 100%) !important;
+  border: 1px solid #94a3b8;
+  box-shadow: inset 0 0 5px rgba(248, 250, 252, 0.45);
+}
+
+/* 13. Зомби Апокалипсис */
+.skin-zombies {
+  background-color: #15803d !important;
+  background-image:
+    radial-gradient(circle at 25% 30%, #bef264 0%, #84cc16 16%, transparent 20%),
+    radial-gradient(circle at 72% 24%, #d9f99d 0%, #a3e635 12%, transparent 16%),
+    radial-gradient(circle at 60% 72%, #bef264 0%, #65a30d 18%, transparent 22%),
+    radial-gradient(circle at 22% 76%, #a3e635 0%, #4d7c0f 10%, transparent 14%),
+    linear-gradient(180deg, #84cc16 0%, #15803d 45%, #052e16 100%) !important;
+  border: 1px solid #a3e635;
+  box-shadow: inset 0 0 7px rgba(190, 242, 100, 0.65);
+}
+
+/* 14. Тёмная Готика */
+.skin-gothic {
+  background-color: #4c0519 !important;
+  background-image:
+    radial-gradient(circle at center, #fb7185 0%, #e11d48 16%, #881337 26%, transparent 30%),
+    linear-gradient(0deg, transparent 47%, rgba(226, 232, 240, 0.55) 49%, rgba(226, 232, 240, 0.55) 51%, transparent 53%),
+    linear-gradient(90deg, transparent 47%, rgba(226, 232, 240, 0.55) 49%, rgba(226, 232, 240, 0.55) 51%, transparent 53%),
+    linear-gradient(45deg, transparent 48%, rgba(226, 232, 240, 0.35) 50%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(226, 232, 240, 0.35) 50%, transparent 52%),
+    radial-gradient(circle at center, #881337 0%, #1e1b4b 100%) !important;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: inset 0 0 8px rgba(244, 63, 94, 0.7), 0 0 5px rgba(225, 29, 72, 0.5);
+}
+
