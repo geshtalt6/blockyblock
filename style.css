@@ -492,3 +492,15 @@ body.bg-gothic { background: radial-gradient(circle at center, #1f091d 0%, #0501
   background: #334155;
   padding: 11px;
 }
+
+.screen {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  height: 100vh;
+  padding-bottom: 40px;
+  box-sizing: border-box;
+}
+
+#gameScreen {
+  overflow: hidden;
+}
