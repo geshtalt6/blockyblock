@@ -13,7 +13,7 @@
   padding: 0;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 body {
@@ -496,6 +496,7 @@ body.bg-gothic { background: radial-gradient(circle at center, #1f091d 0%, #0501
 .screen {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   height: 100vh;
   padding-bottom: 40px;
   box-sizing: border-box;
@@ -503,4 +504,5 @@ body.bg-gothic { background: radial-gradient(circle at center, #1f091d 0%, #0501
 
 #gameScreen {
   overflow: hidden;
+  touch-action: none;
 }
