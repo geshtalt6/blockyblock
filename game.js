@@ -1073,29 +1073,6 @@ if (restored) {
     spawnPieces();
 }
 
-// Синхронизируем рекорд с сервером при запуске игры
-(async function initLeaderboardSync() {
-    if (bestScore > 0) {
-        await syncScoreToServer(bestScore);
-    }
-    try {
-        const res = await fetch(`${SERVER_URL}/leaderboard`);
-        if (res.ok) {
-            const serverPlayers = await res.json();
-            const user = (tg && tg.initDataUnsafe) ? tg.initDataUnsafe.user : null;
-            if (user && user.id && Array.isArray(serverPlayers)) {
-                const me = serverPlayers.find(p => String(p.user_id) === String(user.id));
-                if (me && me.score > bestScore) {
-                    bestScore = me.score;
-                    localStorage.setItem('bb_best_score', bestScore);
-                    updateHUD();
-                }
-            }
-        }
-    } catch (e) {}
-})();
-}
-
 async function syncScoreToServer(newBest) {
     try {
         const user = (tg && tg.initDataUnsafe) ? tg.initDataUnsafe.user : null;
@@ -1194,3 +1171,25 @@ if (restored) {
 } else {
   spawnPieces();
 }
+
+// Синхронизируем рекорд с сервером при запуске игры
+(async function initLeaderboardSync() {
+    if (bestScore > 0) {
+        await syncScoreToServer(bestScore);
+    }
+    try {
+        const res = await fetch(`${SERVER_URL}/leaderboard`);
+        if (res.ok) {
+            const serverPlayers = await res.json();
+            const user = (tg && tg.initDataUnsafe) ? tg.initDataUnsafe.user : null;
+            if (user && user.id && Array.isArray(serverPlayers)) {
+                const me = serverPlayers.find(p => String(p.user_id) === String(user.id));
+                if (me && me.score > bestScore) {
+                    bestScore = me.score;
+                    localStorage.setItem('bb_best_score', bestScore);
+                    updateHUD();
+                }
+            }
+        }
+    } catch (e) {}
+})();
