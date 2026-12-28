@@ -429,7 +429,7 @@ function getSmartWeightedShape(exclude3x3 = false) {
 
 let weight = 10;
     if (is3x3) {
-      weight = 9;
+      weight = 25;
     } else if (cells === 1) {
       weight = score < 800 ? 3 : 0.8;
     } else if (cells === 2) {
