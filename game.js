@@ -542,12 +542,31 @@ comboStreak++;
     score += earned;
     vibrate();
 
-    if (comboStreak > 1 || lines > 1) {
+   if (comboStreak > 1 || lines > 1) {
       const toast = document.getElementById('comboToast');
       const mult = lines * comboStreak;
       toast.textContent = `COMBO x${mult}! +${earned}`;
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 950);
+
+      // 1. Тряска игрового поля
+      boardEl.classList.remove('shake');
+      void boardEl.offsetWidth;
+      boardEl.classList.add('shake');
+
+      // 2. Всплывающая похвала словами
+      const words = ['КРУТО!', 'ОТЛИЧНО!', 'МАСТЕР!', 'НЕВЕРОЯТНО!'];
+      const word = words[Math.min(mult - 2, words.length - 1)];
+      const praiseEl = document.createElement('div');
+      praiseEl.className = 'praise-word';
+      praiseEl.textContent = word;
+      document.body.appendChild(praiseEl);
+      setTimeout(() => praiseEl.remove(), 950);
+
+      // 3. Дополнительный салют из центра поля при мощном комбо (x3 и выше)
+      if (mult >= 3) {
+        spawnExplosion(rect.left + rect.width / 2, rect.top + rect.height / 2, '#ffeb3b');
+      }
     }
   } else {
     comboStreak = 0;
