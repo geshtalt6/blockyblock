@@ -758,3 +758,39 @@ body.theme-winter::after {
   100% { transform: translate3d(0, 100vh, 0); }
 }
 
+/* Тряска поля при комбо */
+@keyframes boardShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5px, 2px); }
+  40% { transform: translate(5px, -2px); }
+  60% { transform: translate(-3px, -2px); }
+  80% { transform: translate(3px, 2px); }
+}
+
+.shake {
+  animation: boardShake 0.25s ease-in-out;
+}
+
+/* Всплывающая похвала */
+.praise-word {
+  position: fixed;
+  left: 50%;
+  top: 32%;
+  transform: translate(-50%, -50%) scale(0.5);
+  font-size: 32px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 15px #ff9800, 0 4px 10px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  z-index: 1001;
+  letter-spacing: 1.5px;
+  animation: praisePop 0.95s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+@keyframes praisePop {
+  0% { opacity: 0; transform: translate(-50%, -30%) scale(0.5); }
+  25% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  75% { opacity: 1; transform: translate(-50%, -60%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -90%) scale(0.9); }
+}
+
