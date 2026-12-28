@@ -1061,16 +1061,9 @@ async function purchaseWithStars(amount, title, onSuccess) {
       if (status === 'paid') onSuccess();
       else if (status === 'failed') tg.showAlert('Платёж не прошёл. Попробуйте ещё раз.');
     });
-  } catch (err) {
-    tg.showAlert('Ошибка соединения с сервером оплаты: ' + err.message);
-  }
-updateHUD();
-if (restored) {
-    renderBoard();
-    renderTray();
-    checkGameOver();
-} else {
-    spawnPieces();
+ } catch (err) {
+        tg.showAlert('Ошибка соединения с сервером оплаты: ' + err.message);
+    }
 }
 
 async function syncScoreToServer(newBest) {
