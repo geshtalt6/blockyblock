@@ -320,8 +320,44 @@ function renderBoard(previewCells = new Array(), previewPiece = null) {
   });
 }
 
-function generatePiece() {
-  const shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+function getSmartWeightedShape(exclude3x3 = false) {
+  const pool = [];
+  for (const s of SHAPES) {
+    let cells = 0;
+    for (let r = 0; r < s.length; r++) {
+      for (let c = 0; c < s[r].length; c++) {
+        if (s[r][c]) cells++;
+      }
+    }
+    const is3x3 = (s.length === 3 && s[0].length === 3 && cells === 9);
+    if (is3x3 && exclude3x3) continue;
+
+    let weight = 10;
+    if (is3x3) {
+      weight = 2.5;
+    } else if (cells === 1) {
+      weight = score < 1500 ? 8 : (score < 5000 ? 3 : 1);
+    } else if (cells === 2) {
+      weight = score < 1500 ? 9 : (score < 5000 ? 4 : 2);
+    } else if (cells === 3 && (s.length === 1 || s[0].length === 1)) {
+      weight = score < 1500 ? 10 : (score < 5000 ? 5 : 3);
+    } else if (cells >= 4) {
+      weight = score >= 3000 ? 13 : 10;
+    }
+    pool.push({ shape: s, weight, is3x3 });
+  }
+
+  const totalWeight = pool.reduce((sum, item) => sum + item.weight, 0);
+  let rnd = Math.random() * totalWeight;
+  for (const item of pool) {
+    rnd -= item.weight;
+    if (rnd <= 0) return item;
+  }
+  return pool[0];
+}
+
+function generatePiece(forcedShape = null) {
+  const shape = forcedShape || getSmartWeightedShape().shape;
   const skin = SKINS.find(s => s.id === activeSkin) || SKINS[0];
   const baseColor = skin.colors[Math.floor(Math.random() * skin.colors.length)];
   const baseIcon = skin.icons ? skin.icons[Math.floor(Math.random() * skin.icons.length)] : '';
@@ -331,19 +367,99 @@ function generatePiece() {
     for (let c = 0; c < shape[r].length; c++) {
       if (shape[r][c]) {
         if (skin.id === 'watermelons') {
-        const wm = skin.wmVariants[Math.floor(Math.random() * skin.wmVariants.length)];
-        cellDetails.push({ color: '#16a34a', wmVariant: wm });
-      } else {
-        cellDetails.push({ color: baseColor, icon: baseIcon, glow: !!skin.glow, brick: !!skin.brick, cellClass: skin.cellClass || '' });
-      }
+          const wm = skin.wmVariants[Math.floor(Math.random() * skin.wmVariants.length)];
+          cellDetails.push({ color: '#16a34a', wmVariant: wm });
+        } else {
+          cellDetails.push({ color: baseColor, icon: baseIcon, glow: !!skin.glow, bricks: !!skin.brick, cellClass: skin.cellClass || '' });
+        }
       }
     }
   }
   return { shape, color: baseColor, icon: baseIcon, cellDetails };
 }
 
+function canSolveHand(grid, pieces) {
+  if (pieces.length === 0) return true;
+  const rows = grid.length;
+  const cols = grid[0].length;
+
+  for (let i = 0; i < pieces.length; i++) {
+    const shape = pieces[i].shape;
+    const h = shape.length;
+    const w = shape[0].length;
+    const remaining = pieces.filter((_, idx) => idx !== i);
+
+    for (let r = 0; r <= rows - h; r++) {
+      for (let c = 0; c <= cols - w; c++) {
+        let fits = true;
+        for (let pr = 0; pr < h && fits; pr++) {
+          for (let pc = 0; pc < w; pc++) {
+            if (shape[pr][pc] && grid[r + pr][c + pc]) {
+              fits = false;
+              break;
+            }
+          }
+        }
+        if (!fits) continue;
+
+        const nextGrid = grid.map(row => [...row]);
+        for (let pr = 0; pr < h; pr++) {
+          for (let pc = 0; pc < w; pc++) {
+            if (shape[pr][pc]) nextGrid[r + pr][c + pc] = 1;
+          }
+        }
+
+        const fullRows = [];
+        const fullCols = [];
+        for (let rr = 0; rr < rows; rr++) {
+          if (nextGrid[rr].every(cell => cell !== null && cell !== 0)) fullRows.push(rr);
+        }
+        for (let cc = 0; cc < cols; cc++) {
+          let full = true;
+          for (let rr = 0; rr < rows; rr++) {
+            if (!nextGrid[rr][cc]) { full = false; break; }
+          }
+          if (full) fullCols.push(cc);
+        }
+        for (const rr of fullRows) nextGrid[rr].fill(null);
+        for (const cc of fullCols) {
+          for (let rr = 0; rr < rows; rr++) nextGrid[rr][cc] = null;
+        }
+
+        if (canSolveHand(nextGrid, remaining)) return true;
+      }
+    }
+  }
+  return false;
+}
+
 function spawnPieces() {
-  for (let i = 0; i < 3; i++) currentPieces[i] = generatePiece();
+  let chosen = null;
+  for (let attempt = 0; attempt < 25; attempt++) {
+    const candidate = [];
+    let has3x3 = false;
+    for (let i = 0; i < 3; i++) {
+      const picked = getSmartWeightedShape(has3x3);
+      if (picked.is3x3) has3x3 = true;
+      candidate.push(generatePiece(picked.shape));
+    }
+    if (canSolveHand(board, candidate)) {
+      chosen = candidate;
+      break;
+    }
+  }
+
+  if (!chosen) {
+    let has3x3 = false;
+    chosen = [];
+    for (let i = 0; i < 3; i++) {
+      const picked = getSmartWeightedShape(has3x3);
+      if (picked.is3x3) has3x3 = true;
+      chosen.push(generatePiece(picked.shape));
+    }
+  }
+
+  for (let i = 0; i < 3; i++) currentPieces[i] = chosen[i];
   renderTray();
   checkGameOver();
 }
