@@ -10,8 +10,11 @@ if (tg) {
 let isVibroOn = localStorage.getItem('bb_vibro') !== 'false';
 
 function vibrate() {
-  if (isVibroOn && tg && tg.HapticFeedback) {
-    tg.HapticFeedback.impactOccurred('light');
+  if (!isVibroOn) return;
+  if (tg && tg.HapticFeedback) {
+    tg.HapticFeedback.impactOccurred('heavy');
+  } else if (navigator.vibrate) {
+    navigator.vibrate(40);
   }
 }
 
