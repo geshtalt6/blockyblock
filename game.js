@@ -530,7 +530,6 @@ comboStreak++;
     comboStreak = 0;
   }
   }
-}
 
 function checkGameOver() {
   const available = currentPieces.filter(Boolean);
