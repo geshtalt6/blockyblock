@@ -398,21 +398,53 @@ function applyCellVisual(el, cellData, r, c) {
 
 
 function renderBoard(previewCells = new Array(), previewPiece = null) {
-  const cells = boardEl.children;
-  for (let r = 0; r < SIZE; r++) {
-    for (let c = 0; c < SIZE; c++) {
-      const el = cells[r * SIZE + c];
-      el.classList.remove('preview');
-      applyCellVisual(el, board[r][c], r, c);
+    const cells = boardEl.children;
+    for (let r = 0; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+            const el = cells[r * SIZE + c];
+            el.classList.remove('preview', 'will-clear');
+            applyCellVisual(el, board[r][c], r, c);
+        }
     }
-  }
-  previewCells.forEach(([r, c], idx) => {
-    const el = cells[r * SIZE + c];
-    if (el && previewPiece) {
-      el.classList.add('preview');
-      applyCellVisual(el, previewPiece.cellDetails[idx] || previewPiece, r, c);
+
+    previewCells.forEach(([r, c], idx) => {
+        const el = cells[r * SIZE + c];
+        if (el && previewPiece) {
+            el.classList.add('preview');
+            applyCellVisual(el, previewPiece.cellDetails[idx] || previewPiece, r, c);
+        }
+    });
+
+    // Подсветка строк и столбцов, которые сгорят при постановке фигуры
+    if (previewCells.length > 0 && previewPiece) {
+        const previewSet = new Set(previewCells.map(([r, c]) => `${r},${c}`));
+        const isFilled = (r, c) =>
+            (board[r][c] !== null && board[r][c] !== 0) || previewSet.has(`${r},${c}`);
+
+        for (let r = 0; r < SIZE; r++) {
+            let rowFull = true;
+            for (let c = 0; c < SIZE; c++) {
+                if (!isFilled(r, c)) { rowFull = false; break; }
+            }
+            if (rowFull) {
+                for (let c = 0; c < SIZE; c++) {
+                    cells[r * SIZE + c].classList.add('will-clear');
+                }
+            }
+        }
+
+        for (let c = 0; c < SIZE; c++) {
+            let colFull = true;
+            for (let r = 0; r < SIZE; r++) {
+                if (!isFilled(r, c)) { colFull = false; break; }
+            }
+            if (colFull) {
+                for (let r = 0; r < SIZE; r++) {
+                    cells[r * SIZE + c].classList.add('will-clear');
+                }
+            }
+        }
     }
-  });
 }
 
 function getSmartWeightedShape(exclude3x3 = false) {
