@@ -6,6 +6,31 @@ if (tg) {
   tg.expand();
 }
 
+// --- ВИБРАЦИЯ ---
+let isVibroOn = localStorage.getItem('bb_vibro') !== 'false';
+
+function vibrate() {
+  if (isVibroOn && tg && tg.HapticFeedback) {
+    tg.HapticFeedback.impactOccurred('light');
+  }
+}
+
+function toggleVibro() {
+  isVibroOn = !isVibroOn;
+  localStorage.setItem('bb_vibro', isVibroOn);
+  updateVibroBtn();
+  vibrate();
+}
+
+function updateVibroBtn() {
+  const btn = document.getElementById('vibroBtn');
+  if (btn) {
+    btn.textContent = isVibroOn ? '📳' : '📴';
+    btn.style.opacity = isVibroOn ? '1' : '0.5';
+  }
+}
+updateVibroBtn();
+let comboStreak = 0
 // --- СБАЛАНСИРОВАННЫЙ ЗВУК ---
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let audioCtx = null;
@@ -488,16 +513,22 @@ function clearLines() {
       spawnExplosion(rect.left + c * cellW + cellW / 2, rect.top + r * cellW + cellW / 2, color);
       board[r][c] = null;
     });
+    
+comboStreak++;
+    const earned = lines * 100 * lines * comboStreak;
+    score += earned;
+    vibrate();
 
-    score += lines * 100 * lines;
-    if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
-
-    if (lines > 1) {
+    if (comboStreak > 1 || lines > 1) {
       const toast = document.getElementById('comboToast');
-      toast.textContent = `COMBO x${lines}!`;
+      const mult = lines * comboStreak;
+      toast.textContent = `COMBO x${mult}! +${earned}`;
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 850);
+      setTimeout(() => toast.classList.remove('show'), 950);
     }
+  } else {
+    comboStreak = 0;
+  }
   }
 }
 
@@ -517,6 +548,7 @@ function checkGameOver() {
 
 function restartGame() {board = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
   score = 0;
+  comboStreak = 0;
   document.getElementById('gameOverModal').classList.remove('active');
   updateHUD();
   renderBoard();
