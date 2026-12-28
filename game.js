@@ -826,9 +826,12 @@ function checkGameOver() {
       }
     }
   }
-  document.getElementById('finalScore').textContent = score;
-  document.getElementById('gameOverModal').classList.add('active');
-  playSound('gameover');
+ document.getElementById('finalScore').textContent = score;
+    document.getElementById('gameOverModal').classList.add('active');
+    playSound('gameover');
+    if (bestScore > 0 || score > 0) {
+        syncScoreToServer(Math.max(bestScore, score));
+    }
 }
 
 function restartGame() {board = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
@@ -1061,14 +1064,36 @@ async function purchaseWithStars(amount, title, onSuccess) {
   } catch (err) {
     tg.showAlert('Ошибка соединения с сервером оплаты: ' + err.message);
   }
+updateHUD();
+if (restored) {
+    renderBoard();
+    renderTray();
+    checkGameOver();
+} else {
+    spawnPieces();
 }
 
-const NICK_COLORS = ['#38bdf8', '#f472b6', '#4ade80', '#c084fc', '#fb923c', '#2dd4bf', '#f87171'];
-
-function getNickColor(name) {
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  return NICK_COLORS[Math.abs(hash) % NICK_COLORS.length];
+// Синхронизируем рекорд с сервером при запуске игры
+(async function initLeaderboardSync() {
+    if (bestScore > 0) {
+        await syncScoreToServer(bestScore);
+    }
+    try {
+        const res = await fetch(`${SERVER_URL}/leaderboard`);
+        if (res.ok) {
+            const serverPlayers = await res.json();
+            const user = (tg && tg.initDataUnsafe) ? tg.initDataUnsafe.user : null;
+            if (user && user.id && Array.isArray(serverPlayers)) {
+                const me = serverPlayers.find(p => String(p.user_id) === String(user.id));
+                if (me && me.score > bestScore) {
+                    bestScore = me.score;
+                    localStorage.setItem('bb_best_score', bestScore);
+                    updateHUD();
+                }
+            }
+        }
+    } catch (e) {}
+})();
 }
 
 async function syncScoreToServer(newBest) {
