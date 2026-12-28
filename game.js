@@ -68,13 +68,13 @@ function playSound(type) {
     osc.connect(gain);
     gain.connect(audioCtx.destination);
 
-    if (type === 'pick') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(350, now);
-      osc.frequency.exponentialRampToValueAtTime(580, now + 0.08);
-      gain.gain.setValueAtTime(0.48, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
-      osc.start(now); osc.stop(now + 0.09);
+  if (type === 'pick') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(540, now + 0.045);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+      osc.start(now); osc.stop(now + 0.05);
     } else if (type === 'place') {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(240, now);
@@ -89,6 +89,31 @@ function playSound(type) {
       gain.gain.setValueAtTime(0.22, now);
       gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
       osc.start(now); osc.stop(now + 0.24);
+   } else if (type === 'combo') {
+      osc.type = 'triangle';
+      const step = Math.min(comboStreak, 6) * 45;
+      osc.frequency.setValueAtTime(520 + step, now);
+      osc.frequency.setValueAtTime(660 + step, now + 0.07);
+      osc.frequency.setValueAtTime(840 + step, now + 0.14);
+      gain.gain.setValueAtTime(0.28, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+      osc.start(now); osc.stop(now + 0.28);
+    } else if (type === 'record') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523, now);
+      osc.frequency.setValueAtTime(659, now + 0.09);
+      osc.frequency.setValueAtTime(784, now + 0.18);
+      osc.frequency.setValueAtTime(1046, now + 0.27);
+      gain.gain.setValueAtTime(0.32, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+      osc.start(now); osc.stop(now + 0.45);
+    } else if (type === 'gameover') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.35);
+      gain.gain.setValueAtTime(0.3, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.36);
+      osc.start(now); osc.stop(now + 0.36);
     }
   } catch (e) {}
 }
@@ -258,6 +283,7 @@ function updateHUD() {
       recEl.className = 'praise-word';
       recEl.style.color = '#ffd700';
       recEl.textContent = '🏆 НОВЫЙ РЕКОРД!';
+      playSound('record') 
       document.body.appendChild(recEl);
       setTimeout(() => recEl.remove(), 1100);
       if (boardEl) {
@@ -664,7 +690,6 @@ function clearLines() {
 
   const lines = fullRows.length + fullCols.length;
   if (lines > 0) {
-    playSound('clear');
     const rect = boardEl.getBoundingClientRect();
     const cellW = rect.width / SIZE;
     const clearedSet = new Set();
@@ -678,11 +703,12 @@ function clearLines() {
       spawnExplosion(rect.left + c * cellW + cellW / 2, rect.top + r * cellW + cellW / 2, color);
       board[r][c] = null;
     });
-    
+
 comboStreak++;
     const earned = lines * 100 * lines * comboStreak;
     score += earned;
     vibrate();
+    playSound(comboStreak > 1 || lines > 1 ? 'combo' : 'clear');
 
    if (comboStreak > 1 || lines > 1) {
       const toast = document.getElementById('comboToast');
@@ -727,6 +753,7 @@ function checkGameOver() {
   }
   document.getElementById('finalScore').textContent = score;
   document.getElementById('gameOverModal').classList.add('active');
+  playSound('gameover');
 }
 
 function restartGame() {board = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
