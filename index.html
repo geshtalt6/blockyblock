@@ -106,6 +106,7 @@
   </div>
 <script>
     window.onerror = function(msg, url, line) {
+      if (!line || String(msg).includes('Script error')) return true;
       alert('Ошибка в коде: ' + msg + ' (строка ' + line + ')');
     };
   </script>
