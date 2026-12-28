@@ -35,11 +35,31 @@ function updateVibroBtn() {
 updateVibroBtn();
 let comboStreak = 0
 // --- СБАЛАНСИРОВАННЫЙ ЗВУК ---
+let isSoundOn = localStorage.getItem('bb_sound') !== 'false';
+
+function toggleSound() {
+  isSoundOn = !isSoundOn;
+  localStorage.setItem('bb_sound', isSoundOn);
+  updateSoundBtn();
+  if (isSoundOn) playSound('pick');
+}
+
+function updateSoundBtn() {
+  const btn = document.getElementById('soundBtn');
+  if (btn) {
+    btn.textContent = isSoundOn ? '🔊' : '🔇';
+    btn.style.opacity = isSoundOn ? '1' : '0.5';
+  }
+}
+updateSoundBtn();
+
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let audioCtx = null;
 
 function playSound(type) {
+  if (!isSoundOn) return;
   try {
+
     if (!audioCtx) audioCtx = new AudioCtx();
     if (audioCtx.state === 'suspended') audioCtx.resume();
     const now = audioCtx.currentTime;
