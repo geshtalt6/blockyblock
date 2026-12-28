@@ -1072,33 +1072,34 @@ function getNickColor(name) {
 }
 
 async function syncScoreToServer(newBest) {
-  try {
-    const user = (tg && tg.initDataUnsafe) ? tg.initDataUnsafe.user : null;
-    await fetch(`${SERVER_URL}/save-score`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        userId: user ? user.id : 0,
-        name: user ? user.first_name : 'Игрок',
-        score: newBest,
-        vipUntil: vipUntil
-      })
-    });
-  } catch (e) {}
+    try {
+        const user = (tg && tg.initDataUnsafe) ? tg.initDataUnsafe.user : null;
+        if (!user || !user.id) return;
+        await fetch(`${SERVER_URL}/score`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                user_id: String(user.id),
+                name: user.first_name || user.username || 'Игрок',
+                score: newBest,
+                vipUntil: vipUntil || 0
+            })
+        });
+    } catch (e) {}
 }
 
 async function renderLeaderboard() {
-  const list = document.getElementById('lbList');
-  const user = (tg && tg.initDataUnsafe) ? tg.initDataUnsafe.user : null;
-  const isVip = vipUntil > Date.now();
+    const list = document.getElementById('lbList');
+    const user = (tg && tg.initDataUnsafe) ? tg.initDataUnsafe.user : null;
+    const isVip = vipUntil > Date.now();
 
-  let players = [
-    { name: user ? user.first_name : 'Вы', score: bestScore, isVip: isVip },
-    { name: 'ProGamer', score: 5400, isVip: true },
-    { name: 'BlockKing', score: 3800, isVip: false },
-    { name: 'StarPlayer', score: 2100, isVip: false },
-    { name: 'Novice', score: 950, isVip: false }
-  ];
+    if (bestScore > 0) {
+        await syncScoreToServer(bestScore);
+    }
+
+    let players = [
+        { name: user ? (user.first_name || user.username || 'Вы') : 'Вы', score: bestScore, isVip: isVip }
+    ];
 
   try {
     const res = await fetch(`${SERVER_URL}/leaderboard`);
