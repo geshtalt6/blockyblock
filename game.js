@@ -427,17 +427,17 @@ function getSmartWeightedShape(exclude3x3 = false) {
     const is3x3 = (s.length === 3 && s[0].length === 3 && cells === 9);
     if (is3x3 && exclude3x3) continue;
 
-    let weight = 10;
+let weight = 10;
     if (is3x3) {
-      weight = 2.5;
+      weight = 9;
     } else if (cells === 1) {
-      weight = score < 1500 ? 8 : (score < 5000 ? 3 : 1);
+      weight = score < 800 ? 3 : 0.8;
     } else if (cells === 2) {
-      weight = score < 1500 ? 9 : (score < 5000 ? 4 : 2);
-    } else if (cells === 3 && (s.length === 1 || s[0].length === 1)) {
-      weight = score < 1500 ? 10 : (score < 5000 ? 5 : 3);
+      weight = score < 800 ? 4 : 1.5;
+    } else if (cells === 3) {
+      weight = score < 800 ? 5 : 2.5;
     } else if (cells >= 4) {
-      weight = score >= 3000 ? 13 : 10;
+      weight = 14;
     }
     pool.push({ shape: s, weight, is3x3 });
   }
