@@ -236,9 +236,35 @@ function animateFx() {
 }
 animateFx();
 
+let recordBrokenInRun = false;
+
+function saveGameState() {
+  try {
+    localStorage.setItem('bb_saved_state', JSON.stringify({
+      board,
+      currentPieces,
+      score,
+      comboStreak
+    }));
+  } catch (e) {}
+}
+
 function updateHUD() {
   document.getElementById('score').textContent = score;
   if (score > bestScore) {
+    if (!recordBrokenInRun && bestScore > 0) {
+      recordBrokenInRun = true;
+      const recEl = document.createElement('div');
+      recEl.className = 'praise-word';
+      recEl.style.color = '#ffd700';
+      recEl.textContent = '🏆 НОВЫЙ РЕКОРД!';
+      document.body.appendChild(recEl);
+      setTimeout(() => recEl.remove(), 1100);
+      if (boardEl) {
+        const rect = boardEl.getBoundingClientRect();
+        spawnExplosion(rect.left + rect.width / 2, rect.top + rect.height / 2, '#ffd700');
+      }
+    }
     bestScore = score;
     localStorage.setItem('bb_best', bestScore);
     syncScoreToServer(bestScore);
@@ -248,8 +274,8 @@ function updateHUD() {
   const shopStars = document.getElementById('shopStarsCount');
   if (shopStars) shopStars.textContent = stars;
   localStorage.setItem('bb_stars', stars);
+  saveGameState();
 }
-
 function buildBoardDOM() {
   boardEl.innerHTML = '';
   for (let r = 0; r < SIZE; r++) {
@@ -706,6 +732,7 @@ function checkGameOver() {
 function restartGame() {board = Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
   score = 0;
   comboStreak = 0;
+  recordBrokenInRun = false;
   document.getElementById('gameOverModal').classList.remove('active');
   updateHUD();
   renderBoard();
@@ -1014,6 +1041,28 @@ async function renderLeaderboard() {
 
 // --- ЗАПУСК ---
 applyBackgroundForSkin(activeSkin);
-updateHUD();
 buildBoardDOM();
-spawnPieces();
+
+let restored = false;
+try {
+  const raw = localStorage.getItem('bb_saved_state');
+  if (raw) {
+    const saved = JSON.parse(raw);
+    if (saved && Array.isArray(saved.board) && Array.isArray(saved.currentPieces) && saved.currentPieces.some(p => p !== null)) {
+      board = saved.board;
+      for (let i = 0; i < 3; i++) currentPieces[i] = saved.currentPieces[i] || null;
+      score = saved.score || 0;
+      comboStreak = saved.comboStreak || 0;
+      restored = true;
+    }
+  }
+} catch (e) {}
+
+updateHUD();
+if (restored) {
+  renderBoard();
+  renderTray();
+  checkGameOver();
+} else {
+  spawnPieces();
+}
